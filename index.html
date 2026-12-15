@@ -1,143 +1,202 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#160d24">
-<title>شب یلدا | یک شب، هزار خاطره</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a0b24">
+<title>شب یلدا؛ لقب خنده‌دارت چیه؟</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --night:#160d24;--plum:#32172f;--wine:#63243f;--gold:#ffd58a;
-  --cream:#fff2df;--pink:#ff8294;--muted:#e7cbd4;
-}
+:root{--night:#1a0b24;--plum:#4a1648;--pom:#d12a4b;--melon:#ff6b81;--rind:#2f9e5b;--gold:#ffd27a;--cream:#fff3e2}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;min-height:100vh;overflow-x:hidden;color:var(--cream);
-  font-family:Vazirmatn,Tahoma,sans-serif;
-  background:
-    radial-gradient(ellipse at 50% 5%,#74324b 0,transparent 36%),
-    radial-gradient(ellipse at 0% 60%,#3b1b3c 0,transparent 38%),
-    linear-gradient(160deg,#21102d,#160d24 58%,#0e0a19);
-}
-body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0}
-body:before{opacity:.42;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffd58a 1px,transparent 1.5px);background-size:83px 83px,137px 137px;background-position:10px 20px,48px 65px}
-body:after{background:linear-gradient(90deg,transparent 0, #ffd58a08 50%,transparent 100%);animation:glow 7s ease-in-out infinite alternate}
-@keyframes glow{to{opacity:.35;transform:translateX(5%)}}
-main{position:relative;z-index:1;width:min(680px,92%);margin:auto;padding:38px 0 55px;text-align:center}
-.topline{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.5px}
-.topline:before,.topline:after{content:"✦";color:#ffe8b5;font-size:12px}
-.moon-wrap{height:125px;display:grid;place-items:center;margin:5px auto 0}
-.moon{width:102px;height:102px;border-radius:50%;background:linear-gradient(140deg,#fff1bf,#ffc96d);position:relative;box-shadow:0 0 28px #ffd27b88,0 0 75px #ffbd5b44;animation:moonFloat 4s ease-in-out infinite}
-.moon:after{content:"";position:absolute;width:91px;height:91px;border-radius:50%;background:#32172f;left:-18px;top:-9px}
-@keyframes moonFloat{50%{transform:translateY(-7px)}}
-h1{font-size:clamp(34px,8vw,57px);line-height:1.45;margin:7px 0 10px;font-weight:900;letter-spacing:-1.5px}
-h1 span{color:var(--pink);text-shadow:0 5px 25px #ff829455}
-.subtitle{font-size:clamp(15px,4vw,19px);line-height:2;color:#f0dce1;max-width:520px;margin:0 auto}
-.hero-fruit{font-size:76px;margin:13px 0 15px;filter:drop-shadow(0 13px 18px #0007);animation:fruit 3.2s ease-in-out infinite}
-@keyframes fruit{50%{transform:translateY(-9px) rotate(-4deg)}}
-.panel{
-  position:relative;overflow:hidden;margin:20px auto;padding:25px 20px;
-  border:1px solid #f6cf8b66;border-radius:27px;
-  background:linear-gradient(145deg,#ffffff12,#ffffff06);
-  box-shadow:0 18px 55px #0004,inset 0 1px #ffffff12;
-  backdrop-filter:blur(12px);
-}
-.panel:before{content:"✧";position:absolute;top:10px;left:17px;color:#ffe4ae;font-size:22px;opacity:.8}
-.panel:after{content:"✧";position:absolute;bottom:9px;right:17px;color:#ffe4ae;font-size:18px;opacity:.65}
-.question{font-size:18px;color:#ffdda0;font-weight:700;margin:0 0 14px}
-input{
-  display:block;width:min(100%,390px);margin:0 auto;padding:15px 16px;
-  border:1px solid #ffe1b9;border-radius:16px;background:#fff9f0;
-  color:#351a2c;font:600 16px Vazirmatn,Tahoma,sans-serif;text-align:center;outline:none;
-  box-shadow:0 6px 20px #0002;transition:.2s;
-}
-input:focus{box-shadow:0 0 0 4px #ffd58a35}
-input::placeholder{color:#987e87;font-weight:400}
-button{
-  border:0;border-radius:16px;padding:14px 25px;margin:12px 4px 0;
-  background:linear-gradient(135deg,#ffe09a,#e9aa4d);color:#3a1c2b;
-  font:800 16px Vazirmatn,Tahoma,sans-serif;cursor:pointer;
-  box-shadow:0 9px 24px #0003, inset 0 1px #fff8;transition:transform .2s,filter .2s;
-}
-button:hover{transform:translateY(-3px);filter:brightness(1.06)}
-button:active{transform:scale(.97)}
-.secondary{background:#ffffff10;color:#ffe6bd;border:1px solid #f5ce8b88;box-shadow:none}
-#surprise{display:none;transform-origin:top;animation:reveal .7s cubic-bezier(.2,.8,.2,1) both}
-@keyframes reveal{from{opacity:0;transform:translateY(25px) scale(.97)}to{opacity:1;transform:none}}
-.pomegranate{font-size:35px;letter-spacing:7px;margin:2px 0 12px}
-.message{font-size:clamp(18px,4.7vw,23px);font-weight:800;line-height:2;color:#fff4e5}
-.wish{font-size:16px;line-height:2.35;color:#ffdda0;margin:13px auto 5px;max-width:500px}
-.little-icons{font-size:34px;margin:14px}
-.footer{font-size:12px;color:#c5aab9;margin-top:27px}
-.sparkle{position:fixed;top:-25px;z-index:2;color:#fff1d2;pointer-events:none;animation:fall linear infinite;text-shadow:0 0 10px #ffe2a8}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-@media(max-width:420px){main{padding-top:25px}.panel{padding:22px 14px;border-radius:23px}button{width:min(100%,290px)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Vazirmatn,Tahoma,sans-serif;text-align:center;overflow-x:hidden;
+background:radial-gradient(circle at 50% -5%,#8a2a55 0,transparent 45%),radial-gradient(circle at 100% 70%,#5b1a4f 0,transparent 40%),radial-gradient(circle at 0 90%,#3b1055 0,transparent 40%),linear-gradient(170deg,#2a0f38,var(--night));background-attachment:fixed}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+.sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.6;animation:tw 3s infinite ease-in-out}
+.sky b{position:absolute;top:-14px;width:9px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--pom);opacity:.7;animation:fall linear infinite}
+@keyframes tw{50%{opacity:.1;transform:scale(.5)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+main{position:relative;z-index:1;width:min(640px,92%);margin:0 auto;padding:22px 0 44px}
+h1{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;font-size:clamp(40px,11vw,64px);line-height:1.25;margin:6px 0 4px;color:var(--gold);text-shadow:0 4px 0 #8a2a55,0 10px 30px #000a}
+.sub{margin:0 auto 6px;max-width:30em;line-height:2;color:#f3d9de}
+.melon{width:min(260px,70%);margin:6px auto 0;display:block;filter:drop-shadow(0 14px 18px #0008);animation:rock 4s infinite ease-in-out;transform-origin:50% 100%}
+@keyframes rock{50%{transform:rotate(-4deg)}}
+.panel{margin:16px auto;padding:24px 18px;border-radius:28px;border:1px solid #ffd27a55;background:linear-gradient(150deg,#ffffff1c,#ffffff08);box-shadow:0 20px 50px #0006;backdrop-filter:blur(10px)}
+.panel h2{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;font-size:26px;margin:0 0 8px;color:var(--gold)}
+.small{font-size:13px;line-height:2;color:#e7cdd5;margin:8px 0}
+input{width:min(100%,360px);padding:14px;border:2px solid transparent;border-radius:16px;background:#fff8ee;color:#3a1530;font:700 17px Vazirmatn,sans-serif;text-align:center}
+input:focus{outline:none;border-color:var(--melon)}
+button{border:0;border-radius:16px;padding:13px 22px;margin:10px 4px 0;background:linear-gradient(135deg,#ffe29c,#f0a84a);color:#3a1530;font:800 16px Vazirmatn,sans-serif;cursor:pointer;box-shadow:0 8px 20px #0004;transition:transform .15s}
+button:active{transform:scale(.96)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:#ffffff14;color:#ffe6bd;border:1px solid #ffd27a88;box-shadow:none}
+#quiz,#result{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--gold)}
+.bar{height:10px;background:#ffffff22;border-radius:20px;margin:10px 0 18px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:20px;background:repeating-linear-gradient(90deg,var(--pom) 0 14px,var(--melon) 14px 28px);transition:width .35s}
+.q{font-size:19px;font-weight:800;line-height:2;margin:8px 0 16px;min-height:4em}
+.answers{display:grid;gap:10px}
+.answer{margin:0;width:100%;padding:13px 14px;min-height:56px;text-align:right;line-height:1.8;font-weight:600;font-size:15px;background:#ffffff12;color:var(--cream);border:1px solid #ffd27a55;box-shadow:none}
+.answer.on{background:linear-gradient(135deg,#ffe29c,#f0a84a);color:#3a1530;border-color:transparent}
+.nav{display:flex;justify-content:center;flex-wrap:wrap}
+.emoji{font-size:68px;animation:rock 3s infinite}
+.rt{font-family:Lalezar,Vazirmatn,sans-serif;font-size:clamp(26px,7vw,36px);line-height:1.5;color:var(--gold);margin:4px 0 6px}
+.rd{line-height:2.1;margin:8px 0}
+.meters{margin:16px auto 4px;max-width:420px;text-align:right}
+.meter{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:13px}
+.meter label{width:105px;flex:none}
+.meter div{flex:1;height:12px;border-radius:12px;background:#ffffff22;overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rind),#8bd36a,var(--melon));transition:width 1.2s .2s}
+.meter em{font-style:normal;width:38px;color:var(--gold)}
+.mission{display:inline-block;margin-top:10px;padding:8px 16px;border-radius:30px;border:1px dashed #ffd27a99;color:#ffe3b0;font-size:13px;line-height:1.8}
+.end{margin-top:14px;font-weight:700;color:var(--melon)}
+footer{font-size:12px;color:#c9a9bd;margin-top:26px}
+.pop{position:fixed;top:-30px;z-index:5;pointer-events:none;animation:pop 2.6s ease-in forwards}
+@keyframes pop{to{transform:translate(var(--x),105vh) rotate(540deg);opacity:.9}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="sky" id="sky" aria-hidden="true"></div>
 <main>
-  <div class="moon-wrap"><div class="moon" aria-hidden="true"></div></div>
-  <div class="topline">بلندترین شب سال · دورهمیِ دل‌ها</div>
-  <h1>یک شب، <span>هزار خاطره</span></h1>
-  <p class="subtitle">بعضی شب‌ها فقط طولانی‌تر نیستند؛ بهانه‌اند برای نزدیک‌تر شدن دل‌ها.</p>
-  <div class="hero-fruit" aria-hidden="true">🍉</div>
+<h1>شب یلدا؛ لقبت چیه؟</h1>
+<p class="sub">بلندترین شب سال، یه آزمون کوتاه و پر از خنده. ببینیم لقب رسمی یلدایی تو چی درمیاد!</p>
+<svg class="melon" viewBox="0 0 220 126" role="img" aria-label="یک برش هندونه">
+<path d="M8 10a102 102 0 0 0 204 0z" fill="#2f9e5b"/>
+<path d="M18 10a92 92 0 0 0 184 0z" fill="#e9f7d4"/>
+<path d="M24 10a86 86 0 0 0 172 0z" fill="#ff4d68"/>
+<g fill="#2a1020"><ellipse cx="62" cy="36" rx="4" ry="7" transform="rotate(-25 62 36)"/><ellipse cx="96" cy="58" rx="4" ry="7" transform="rotate(-8 96 58)"/><ellipse cx="128" cy="40" rx="4" ry="7" transform="rotate(12 128 40)"/><ellipse cx="160" cy="34" rx="4" ry="7" transform="rotate(25 160 34)"/><ellipse cx="110" cy="84" rx="4" ry="7"/><ellipse cx="78" cy="78" rx="4" ry="7" transform="rotate(-18 78 78)"/><ellipse cx="146" cy="74" rx="4" ry="7" transform="rotate(18 146 74)"/></g>
+<circle cx="86" cy="22" r="5" fill="#fff"/><circle cx="134" cy="22" r="5" fill="#fff"/><circle cx="87" cy="23" r="2.4" fill="#2a1020"/><circle cx="135" cy="23" r="2.4" fill="#2a1020"/>
+<path d="M100 36q10 10 20 0" stroke="#2a1020" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
 
-  <section class="panel">
-    <p class="question">این هدیه‌ی کوچولو برای چه کسیه؟</p>
-    <input id="name" maxlength="24" autocomplete="off" placeholder="اسم عزیزت رو اینجا بنویس (اختیاری)">
-    <button id="openBtn">🎁 باز کردن سورپرایز</button>
-  </section>
+<section class="panel" id="welcome">
+<h2>سلام! اسمت چیه؟</h2>
+<p class="small">اسمت رو بنویس تا نتیجه مخصوص خودت بشه.</p>
+<input id="name" maxlength="24" placeholder="اسم قشنگت..." autocomplete="off"><br>
+<button id="start">شروع بازی 🍉</button>
+<p class="small">۸ سؤال خنده‌دار، جواب درست و غلط نداره!</p>
+</section>
 
-  <section class="panel" id="surprise" aria-live="polite">
-    <div class="pomegranate">✦ 🍎 ✦</div>
-    <div class="message" id="greeting">یلدات مبارک! ❤️</div>
-    <p class="wish">امیدوارم گرمای خنده‌هات از سرمای بلندترین شب سال بیشتر باشه؛<br>
-    دلت روشن، خونه‌ات گرم و روزهات پر از اتفاق‌های قشنگ.</p>
-    <div class="little-icons" aria-hidden="true">🕯️ 🌙 ✨</div>
-    <button id="shareBtn">💌 فرستادن این تبریک</button>
-    <button class="secondary" id="againBtn">دوباره دیدن سورپرایز</button>
-  </section>
-  <div class="footer">با عشق و حال‌وهوای یلدا ساخته شده ❤️</div>
+<section class="panel" id="quiz" aria-live="polite">
+<div class="top"><span id="qn"></span><span id="hello"></span></div>
+<div class="bar"><span id="bar"></span></div>
+<div class="q" id="q"></div>
+<div class="answers" id="answers"></div>
+<div class="nav"><button class="ghost" id="back">قبلی</button><button id="next" disabled>بعدی</button></div>
+</section>
+
+<section class="panel" id="result" aria-live="polite">
+<div class="emoji" id="emoji"></div>
+<div class="rt" id="title"></div>
+<p class="rd" id="desc"></p>
+<div class="meters" id="meters"></div>
+<div class="mission" id="mission"></div>
+<div class="end" id="end"></div>
+<button id="share">فرستادن نتیجه برای دوستان 💌</button>
+<button class="ghost" id="again">دوباره بازی کن</button>
+</section>
+<footer>با عشق، انار و کلی خنده ساخته شده ❤️</footer>
 </main>
+
 <script>
-const nameInput=document.getElementById('name');
-const surprise=document.getElementById('surprise');
-const greeting=document.getElementById('greeting');
+const $=id=>document.getElementById(id);
+/* نوع‌ها: 0 هندونه، 1 انار، 2 خنده، 3 چای، 4 آجیل، 5 فال */
+const Q=[
+["{name}، آخرین تکه هندونه وسط میز مونده و همه زل زدن بهش. چیکار می‌کنی؟",[["برش می‌دارم و می‌گم: «دارم جلوی اسراف رو می‌گیرم!» 🍉",0],["دور میز می‌چرخم: «کی دفعه قبل تکه آخر رو خورد؟» 🔎",1],["می‌گم: «هر کی جوک بگه، تکه مال اونه!» 😂",2],["چای می‌ریزم تا دعوا نشه ☕",3]]],
+["وسط فال حافظ، شعری میاد که هیچی ازش نمی‌فهمی. واکنشت؟",[["با اعتماد به نفس تفسیر می‌کنم: «یعنی امسال پولدار می‌شی!» 📖",5],["می‌گم: «حافظ داره یه چیزی رو قایم می‌کنه» 🕵️",1],["می‌گم: «این بیت یعنی آجیل بیار!» 🥜",4],["می‌خندم: «حافظ هم خودشو گرفته!» 🤣",2]]],
+["ساعت ۱۱ شبه و خواب داره میاد سراغ جمع. تو چیکار می‌کنی؟",[["می‌گم: «تازه گرم شدیم!» و یه تکه هندونه برمی‌دارم 🍉",0],["چای تازه دم می‌کنم تا همه سر حال بشن ☕",3],["یه خاطره قدیمی تعریف می‌کنم تا کسی نخوابه 😂",2],["ساکت می‌شینم ببینم کی اول خوابش می‌بره 👀",1]]],
+["ظرف آجیل رسید دست تو. چی می‌شه؟",[["فقط یه مشت... بعد یه مشت دیگه... بعد کل ظرف مال منه 🥜",4],["اول پسته‌ها رو می‌شمرم تا بفهمم کی کم زده 🔎",1],["ظرف رو بالا می‌گیرم: «بیاین بگیرین!» 😝",2],["می‌چرخونمش که همه سهم ببرن؛ من آدم مهربونی‌ام ☕",3]]],
+["جات توی مهمونی یلدا کجاست؟",[["کنار میز میوه، بدون بحث 🍉",0],["نزدیک بزرگ‌ترها، تا فال و قصه رو از نزدیک ببینم 📖",5],["نزدیک آشپزخونه، که اگه آجیل تموم شد اول من برم 🏃",4],["کنار سماور؛ رئیس چای منم! ☕",3]]],
+["یکی می‌گه: «بیاین بازی کنیم!» تو چی می‌گی؟",[["قوانین رو یواشکی عوض می‌کنم که من ببرم 😎",2],["«صبر کن اول این تکه هندونه تموم شه» 🍉",0],["برای همه از روی فال آینده می‌گم 🔮",5],["مدرک جمع می‌کنم که ببینم کی تقلب کرده 🕵️",1]]],
+["اگه یلدا بخواد یه لقب بهت بده، کدومو دوست داری؟",[["سلطان هندونه 🍉",0],["کارآگاه دونه‌های انار 🔎",1],["رئیس خنده و شیطنت 🤣",2],["فرمانده چای و آرامش ☕",3]]],
+["آخر شب همه می‌گن: «خب دیگه بریم». تو چی می‌گی؟",[["نه! هنوز آجیل مونده! 🥜",4],["صبر کنین، یه فال آخر هم بگیریم 📖",5],["بذارین اول یه عکس دسته‌جمعی بگیریم 📸",2],["باشه، ولی من استکان‌ها رو جمع می‌کنم ☕",3]]]
+];
+const R=[
+["🍉","سلطان هندونه","{name}، تو برای شادی و خوراکی‌های خوشمزه ساخته شدی! اگه هندونه حرف می‌زد، از دست تو درخواست مرخصی می‌داد.","مأموریت امشب: نگهبانی از ذخیره هندونه‌ها"],
+["🔎","کارآگاه انار","{name}، هیچ دونه اناری از چشم تیزبین تو دور نمی‌مونه. حتی می‌دونی کی آخرین پسته رو خورده!","مأموریت امشب: کشف راز ناپدید شدن آجیل‌ها"],
+["🤣","رئیس خنده و شیطنت","{name}، بدون تو مهمونی نصف جذابیتش رو از دست می‌ده. حتی وقتی کسی جوک نگفته، تو آماده‌ای!","مأموریت امشب: خندوندن حداقل سه نفر"],
+["☕","فرمانده چای و آرامش","{name}، تو استاد ساختن حال خوب و دورهمی آرومی. فقط چای حاضر باشه تا دنیا قشنگ بشه.","مأموریت امشب: تأمین چای داغ برای همه"],
+["🥜","دزد حرفه‌ای آجیل","{name}، تو بدون صدا و بدون ردپا یه ظرف آجیل رو خالی می‌کنی! پوست پسته‌ها به تو مشکوکن.","مأموریت امشب: مخفی کردن پوست‌ها قبل از رسیدن بقیه"],
+["📖","فالگیر رسمی خانواده","{name}، تو هر شعری رو به نفع خودت تفسیر می‌کنی و همه هم باور می‌کنن. حافظ با تو رفیقه!","مأموریت امشب: گرفتن فال برای کل جمع"]
+];
+const ENDS=["یلدات پر از خنده و هندونه‌های شیرین باشه","شب بلندت کوتاه و پر از خاطره بشه","امسال بلندترین شب سال، کوتاه‌ترین غصه رو داشته باشه"];
+let who="",n=0,pick=Array(Q.length).fill(-1);
 
-function openSurprise(){
-  const name=nameInput.value.trim();
-  greeting.textContent=(name ? name+' عزیز، ' : '')+'یلدات مبارک! ❤️';
-  surprise.style.display='block';
-  surprise.scrollIntoView({behavior:'smooth',block:'center'});
+function fill(t){return t.replace(/\{name\}/g,who)}
+function draw(){
+  $("qn").textContent=`سؤال ${(n+1).toLocaleString("fa-IR")} از ${Q.length.toLocaleString("fa-IR")}`;
+  $("hello").textContent=who;
+  $("bar").style.width=((n+1)/Q.length*100)+"%";
+  $("q").textContent=fill(Q[n][0]);
+  const box=$("answers");box.innerHTML="";
+  Q[n][1].forEach((a,i)=>{
+    const b=document.createElement("button");
+    b.className="answer"+(pick[n]===i?" on":"");
+    b.textContent=a[0];
+    b.onclick=()=>{pick[n]=i;draw()};
+    box.appendChild(b);
+  });
+  $("back").style.visibility=n?"visible":"hidden";
+  $("next").disabled=pick[n]<0;
+  $("next").textContent=n===Q.length-1?"دیدن نتیجه 🎉":"بعدی";
 }
-document.getElementById('openBtn').addEventListener('click',openSurprise);
-document.getElementById('againBtn').addEventListener('click',openSurprise);
-
-document.getElementById('shareBtn').addEventListener('click',async()=>{
-  const text=greeting.textContent+' امیدوارم دلت همیشه روشن و روزهات پر از اتفاق‌های قشنگ باشه. 🍉❤️';
-  const shareData={title:'یک شب، هزار خاطره',text,url:location.href};
-  if(navigator.share){
-    try{await navigator.share(shareData)}catch(e){}
-  }else if(navigator.clipboard){
-    try{await navigator.clipboard.writeText(text+' '+location.href);alert('متن تبریک و لینک کپی شد؛ برای عزیزانت بفرست ❤️')}
-    catch(e){alert(text)}
-  }else{alert(text)}
-});
-
-for(let i=0;i<24;i++){
-  const star=document.createElement('span');
-  star.className='sparkle';star.textContent=['✦','✧','·'][i%3];
-  star.style.left=Math.random()*100+'vw';
-  star.style.animationDuration=(8+Math.random()*10)+'s';
-  star.style.animationDelay=(-Math.random()*15)+'s';
-  star.style.fontSize=(8+Math.random()*13)+'px';
-  document.body.appendChild(star);
+function start(){
+  who=$("name").value.trim();
+  if(!who){$("name").focus();$("name").placeholder="اول اسمت رو بنویس 😊";return}
+  $("welcome").style.display="none";$("quiz").style.display="block";n=0;draw();
 }
+function seed(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return()=>{h=(h*1664525+1013904223)>>>0;return h/4294967296}}
+function finish(){
+  const c=[0,0,0,0,0,0];pick.forEach((p,i)=>c[Q[i][1][p][1]]++);
+  const m=Math.max(...c),tops=c.map((v,i)=>v===m?i:-1).filter(i=>i>=0);
+  const rnd=seed(who+pick.join(""));
+  const r=R[tops[Math.floor(rnd()*tops.length)]];
+  $("emoji").textContent=r[0];
+  $("title").textContent=`${who} عزیز، ${r[1]} هستی!`;
+  $("desc").textContent=fill(r[2]);
+  $("mission").textContent=r[3];
+  $("end").textContent=`${who}، ${ENDS[Math.floor(rnd()*ENDS.length)]} ❤️`;
+  const box=$("meters");box.innerHTML="";
+  [["هندونه‌دوستی 🍉"],["شیطنت 😈"],["آجیل‌خوری 🥜"]].forEach(x=>{
+    const v=65+Math.floor(rnd()*36);
+    const d=document.createElement("div");d.className="meter";
+    d.innerHTML=`<label>${x[0]}</label><div><span></span></div><em>${v.toLocaleString("fa-IR")}٪</em>`;
+    box.appendChild(d);
+    setTimeout(()=>d.querySelector("span").style.width=v+"%",60);
+  });
+  $("quiz").style.display="none";$("result").style.display="block";
+  window.scrollTo({top:0,behavior:"smooth"});
+  confetti();
+}
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const e=["🍉","🍎","✨","❤️","🥜","🍷"];
+  for(let i=0;i<34;i++){
+    const s=document.createElement("span");s.className="pop";s.textContent=e[i%e.length];
+    s.style.left=Math.random()*100+"vw";s.style.fontSize=(16+Math.random()*18)+"px";
+    s.style.setProperty("--x",(Math.random()*120-60)+"px");
+    s.style.animationDelay=Math.random()*1.2+"s";
+    document.body.appendChild(s);setTimeout(()=>s.remove(),4200);
+  }
+}
+$("start").onclick=start;
+$("name").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
+$("back").onclick=()=>{if(n>0){n--;draw()}};
+$("next").onclick=()=>{if(pick[n]<0)return;if(n<Q.length-1){n++;draw()}else finish()};
+$("again").onclick=()=>{pick=Array(Q.length).fill(-1);$("result").style.display="none";$("welcome").style.display="block";window.scrollTo({top:0,behavior:"smooth"})};
+$("share").onclick=async()=>{
+  const t=`${$("title").textContent} ${$("emoji").textContent} تو هم امتحان کن:`;
+  try{
+    if(navigator.share)await navigator.share({title:"شب یلدا؛ لقبت چیه؟",text:t,url:location.href});
+    else{await navigator.clipboard.writeText(t+" "+location.href);alert("نتیجه و لینک کپی شد ❤️")}
+  }catch(e){}
+};
+/* آسمان: ستاره‌ها و دونه‌های انار */
+const sky=$("sky");
+for(let i=0;i<40;i++){const s=document.createElement("i");s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";s.style.animationDelay=Math.random()*3+"s";sky.appendChild(s)}
+for(let i=0;i<14;i++){const s=document.createElement("b");s.style.left=Math.random()*100+"%";s.style.animationDuration=(12+Math.random()*14)+"s";s.style.animationDelay=(-Math.random()*20)+"s";sky.appendChild(s)}
 </script>
 </body>
 </html>
