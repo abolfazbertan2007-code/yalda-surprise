@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160d24">
+<title>شب یلدا | یک شب، هزار خاطره</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#160d24;--plum:#32172f;--wine:#63243f;--gold:#ffd58a;
+  --cream:#fff2df;--pink:#ff8294;--muted:#e7cbd4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;color:var(--cream);
+  font-family:Vazirmatn,Tahoma,sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 5%,#74324b 0,transparent 36%),
+    radial-gradient(ellipse at 0% 60%,#3b1b3c 0,transparent 38%),
+    linear-gradient(160deg,#21102d,#160d24 58%,#0e0a19);
+}
+body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0}
+body:before{opacity:.42;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffd58a 1px,transparent 1.5px);background-size:83px 83px,137px 137px;background-position:10px 20px,48px 65px}
+body:after{background:linear-gradient(90deg,transparent 0, #ffd58a08 50%,transparent 100%);animation:glow 7s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.35;transform:translateX(5%)}}
+main{position:relative;z-index:1;width:min(680px,92%);margin:auto;padding:38px 0 55px;text-align:center}
+.topline{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.5px}
+.topline:before,.topline:after{content:"✦";color:#ffe8b5;font-size:12px}
+.moon-wrap{height:125px;display:grid;place-items:center;margin:5px auto 0}
+.moon{width:102px;height:102px;border-radius:50%;background:linear-gradient(140deg,#fff1bf,#ffc96d);position:relative;box-shadow:0 0 28px #ffd27b88,0 0 75px #ffbd5b44;animation:moonFloat 4s ease-in-out infinite}
+.moon:after{content:"";position:absolute;width:91px;height:91px;border-radius:50%;background:#32172f;left:-18px;top:-9px}
+@keyframes moonFloat{50%{transform:translateY(-7px)}}
+h1{font-size:clamp(34px,8vw,57px);line-height:1.45;margin:7px 0 10px;font-weight:900;letter-spacing:-1.5px}
+h1 span{color:var(--pink);text-shadow:0 5px 25px #ff829455}
+.subtitle{font-size:clamp(15px,4vw,19px);line-height:2;color:#f0dce1;max-width:520px;margin:0 auto}
+.hero-fruit{font-size:76px;margin:13px 0 15px;filter:drop-shadow(0 13px 18px #0007);animation:fruit 3.2s ease-in-out infinite}
+@keyframes fruit{50%{transform:translateY(-9px) rotate(-4deg)}}
+.panel{
+  position:relative;overflow:hidden;margin:20px auto;padding:25px 20px;
+  border:1px solid #f6cf8b66;border-radius:27px;
+  background:linear-gradient(145deg,#ffffff12,#ffffff06);
+  box-shadow:0 18px 55px #0004,inset 0 1px #ffffff12;
+  backdrop-filter:blur(12px);
+}
+.panel:before{content:"✧";position:absolute;top:10px;left:17px;color:#ffe4ae;font-size:22px;opacity:.8}
+.panel:after{content:"✧";position:absolute;bottom:9px;right:17px;color:#ffe4ae;font-size:18px;opacity:.65}
+.question{font-size:18px;color:#ffdda0;font-weight:700;margin:0 0 14px}
+input{
+  display:block;width:min(100%,390px);margin:0 auto;padding:15px 16px;
+  border:1px solid #ffe1b9;border-radius:16px;background:#fff9f0;
+  color:#351a2c;font:600 16px Vazirmatn,Tahoma,sans-serif;text-align:center;outline:none;
+  box-shadow:0 6px 20px #0002;transition:.2s;
+}
+input:focus{box-shadow:0 0 0 4px #ffd58a35}
+input::placeholder{color:#987e87;font-weight:400}
+button{
+  border:0;border-radius:16px;padding:14px 25px;margin:12px 4px 0;
+  background:linear-gradient(135deg,#ffe09a,#e9aa4d);color:#3a1c2b;
+  font:800 16px Vazirmatn,Tahoma,sans-serif;cursor:pointer;
+  box-shadow:0 9px 24px #0003, inset 0 1px #fff8;transition:transform .2s,filter .2s;
+}
+button:hover{transform:translateY(-3px);filter:brightness(1.06)}
+button:active{transform:scale(.97)}
+.secondary{background:#ffffff10;color:#ffe6bd;border:1px solid #f5ce8b88;box-shadow:none}
+#surprise{display:none;transform-origin:top;animation:reveal .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes reveal{from{opacity:0;transform:translateY(25px) scale(.97)}to{opacity:1;transform:none}}
+.pomegranate{font-size:35px;letter-spacing:7px;margin:2px 0 12px}
+.message{font-size:clamp(18px,4.7vw,23px);font-weight:800;line-height:2;color:#fff4e5}
+.wish{font-size:16px;line-height:2.35;color:#ffdda0;margin:13px auto 5px;max-width:500px}
+.little-icons{font-size:34px;margin:14px}
+.footer{font-size:12px;color:#c5aab9;margin-top:27px}
+.sparkle{position:fixed;top:-25px;z-index:2;color:#fff1d2;pointer-events:none;animation:fall linear infinite;text-shadow:0 0 10px #ffe2a8}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(max-width:420px){main{padding-top:25px}.panel{padding:22px 14px;border-radius:23px}button{width:min(100%,290px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="moon-wrap"><div class="moon" aria-hidden="true"></div></div>
+  <div class="topline">بلندترین شب سال · دورهمیِ دل‌ها</div>
+  <h1>یک شب، <span>هزار خاطره</span></h1>
+  <p class="subtitle">بعضی شب‌ها فقط طولانی‌تر نیستند؛ بهانه‌اند برای نزدیک‌تر شدن دل‌ها.</p>
+  <div class="hero-fruit" aria-hidden="true">🍉</div>
+
+  <section class="panel">
+    <p class="question">این هدیه‌ی کوچولو برای چه کسیه؟</p>
+    <input id="name" maxlength="24" autocomplete="off" placeholder="اسم عزیزت رو اینجا بنویس (اختیاری)">
+    <button id="openBtn">🎁 باز کردن سورپرایز</button>
+  </section>
+
+  <section class="panel" id="surprise" aria-live="polite">
+    <div class="pomegranate">✦ 🍎 ✦</div>
+    <div class="message" id="greeting">یلدات مبارک! ❤️</div>
+    <p class="wish">امیدوارم گرمای خنده‌هات از سرمای بلندترین شب سال بیشتر باشه؛<br>
+    دلت روشن، خونه‌ات گرم و روزهات پر از اتفاق‌های قشنگ.</p>
+    <div class="little-icons" aria-hidden="true">🕯️ 🌙 ✨</div>
+    <button id="shareBtn">💌 فرستادن این تبریک</button>
+    <button class="secondary" id="againBtn">دوباره دیدن سورپرایز</button>
+  </section>
+  <div class="footer">با عشق و حال‌وهوای یلدا ساخته شده ❤️</div>
+</main>
+<script>
+const nameInput=document.getElementById('name');
+const surprise=document.getElementById('surprise');
+const greeting=document.getElementById('greeting');
+
+function openSurprise(){
+  const name=nameInput.value.trim();
+  greeting.textContent=(name ? name+' عزیز، ' : '')+'یلدات مبارک! ❤️';
+  surprise.style.display='block';
+  surprise.scrollIntoView({behavior:'smooth',block:'center'});
+}
+document.getElementById('openBtn').addEventListener('click',openSurprise);
+document.getElementById('againBtn').addEventListener('click',openSurprise);
+
+document.getElementById('shareBtn').addEventListener('click',async()=>{
+  const text=greeting.textContent+' امیدوارم دلت همیشه روشن و روزهات پر از اتفاق‌های قشنگ باشه. 🍉❤️';
+  const shareData={title:'یک شب، هزار خاطره',text,url:location.href};
+  if(navigator.share){
+    try{await navigator.share(shareData)}catch(e){}
+  }else if(navigator.clipboard){
+    try{await navigator.clipboard.writeText(text+' '+location.href);alert('متن تبریک و لینک کپی شد؛ برای عزیزانت بفرست ❤️')}
+    catch(e){alert(text)}
+  }else{alert(text)}
+});
+
+for(let i=0;i<24;i++){
+  const star=document.createElement('span');
+  star.className='sparkle';star.textContent=['✦','✧','·'][i%3];
+  star.style.left=Math.random()*100+'vw';
+  star.style.animationDuration=(8+Math.random()*10)+'s';
+  star.style.animationDelay=(-Math.random()*15)+'s';
+  star.style.fontSize=(8+Math.random()*13)+'px';
+  document.body.appendChild(star);
+}
+</script>
+</body>
+</html>
